@@ -1,0 +1,27 @@
+{
+  "id": "kobar.colorpicker",
+  "name": "Color Picker",
+  "version": "1.0.0",
+  "description": "Pick colors with HEX/RGB/HSV/HSL values, and generate harmonies.",
+  "author": "KoBar",
+  "entry": "index.js",
+  "icon": "palette",
+  "categories": [
+    "Utility",
+    "Design"
+  ],
+  "isBeta": false,
+  "githubRepo": "Kobar-Project/Color-Picker-plugin",
+  "languages": [
+    "en",
+    "tr",
+    "de",
+    "es",
+    "fr",
+    "ru",
+    "ar",
+    "zh",
+    "ja",
+    "hi"
+  ]
+}
