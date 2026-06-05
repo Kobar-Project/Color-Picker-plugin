@@ -509,8 +509,8 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
     };
 
     const copyColor = (hex) => {
-        navigator.clipboard.writeText(hex);
-        if (autoCopyColor && isCopyPasteEnabled && window.api?.writeToClipboard) {
+        navigator.clipboard.writeText(hex).catch(() => {});
+        if (window.api?.writeToClipboard) {
             window.api.writeToClipboard({ type: 'text', content: hex });
         }
     };

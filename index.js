@@ -289,8 +289,8 @@
     });
     const duplicatePalette = store.duplicatePalette || (() => {
     });
-    const autoCopyColor = store.autoCopyColor;
-    const isCopyPasteEnabled = store.isCopyPasteEnabled;
+    store.autoCopyColor;
+    store.isCopyPasteEnabled;
     const screenBounds = store.screenBounds;
     const isSmartPositioning = store.isPopupSmartPositioning ?? true;
     const isMac = store.isMac;
@@ -496,8 +496,9 @@
       }
     };
     const copyColor = (hex) => {
-      navigator.clipboard.writeText(hex);
-      if (autoCopyColor && isCopyPasteEnabled && window.api?.writeToClipboard) {
+      navigator.clipboard.writeText(hex).catch(() => {
+      });
+      if (window.api?.writeToClipboard) {
         window.api.writeToClipboard({ type: "text", content: hex });
       }
     };
