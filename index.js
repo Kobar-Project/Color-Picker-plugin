@@ -277,26 +277,41 @@
     const edgePosition = store.edgePosition || "right";
     const design = store.design || "style2";
     const glassOpacity = store.glassOpacity || 50;
-    const currentColor = store.currentColor || "#FF0000";
-    const setCurrentColor = store.setCurrentColor || (() => {
+    const [currentColor, setCurrentColorState] = useState(() => {
+      try {
+        return localStorage.getItem("kobar-plugin-colorpicker-color") || "#FF0000";
+      } catch (e) {
+        return "#FF0000";
+      }
     });
-    const colorPalettes = store.colorPalettes || [];
-    const addPalette = store.addPalette || (() => {
+    const setCurrentColor = (color) => {
+      setCurrentColorState(color);
+      localStorage.setItem("kobar-plugin-colorpicker-color", color);
+    };
+    const [colorPalettes, setColorPalettesState] = useState(() => {
+      try {
+        const data = localStorage.getItem("kobar-plugin-colorpicker-palettes");
+        return data ? JSON.parse(data) : [];
+      } catch (e) {
+        return [];
+      }
     });
-    const updatePalette = store.updatePalette || (() => {
-    });
-    const deletePalette = store.deletePalette || (() => {
-    });
-    const duplicatePalette = store.duplicatePalette || (() => {
-    });
-    store.autoCopyColor;
+    const updatePalettes = (newPalettes) => {
+      setColorPalettesState(newPalettes);
+      localStorage.setItem("kobar-plugin-colorpicker-palettes", JSON.stringify(newPalettes));
+    };
+    const addPalette = (palette) => updatePalettes([{ ...palette, id: Date.now().toString() }, ...colorPalettes]);
+    const updatePalette = (id, updates) => updatePalettes(colorPalettes.map((p) => p.id === id ? { ...p, ...updates } : p));
+    const deletePalette = (id) => updatePalettes(colorPalettes.filter((p) => p.id !== id));
+    const duplicatePalette = (id) => {
+      const p = colorPalettes.find((x) => x.id === id);
+      if (p) updatePalettes([{ ...p, id: Date.now().toString(), name: p.name + " (Copy)" }, ...colorPalettes]);
+    };
     store.isCopyPasteEnabled;
     const screenBounds = store.screenBounds;
     const isSmartPositioning = store.isPopupSmartPositioning ?? true;
     const isMac = store.isMac;
-    const setEyeDropperOffset = store.setEyeDropperOffset || (() => {
-    });
-    const eyeDropperOffset = store.eyeDropperOffset || { x: 0, y: 0 };
+    const [eyeDropperOffset, setEyeDropperOffset] = useState({ x: 0, y: 0 });
     const orientation = store.orientation || "vertical";
     const sidebarPosition = store.sidebarPosition;
     const language = store.language || "en";
