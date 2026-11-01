@@ -97,36 +97,56 @@ function hexToHsv(hex) {
 
 const pluginTranslations = {
     en: {
-        colorPicker: "Color Picker",
-        pickColor: "Pick Color from Screen",
-        copyAll: "Copy All",
+        colorPicker: "Color picker",
+        pickColor: "Pick color from screen",
+        copyAll: "Copy all",
         analogous: "Analogous",
         complementary: "Complementary",
         splitComplementary: "Split Complementary",
         triadic: "Triadic",
         tetradic: "Tetradic",
-        createNewPalette: "Create New Palette",
+        createNewPalette: "New palette",
         noPalettes: "No palettes created yet.",
         clickToEdit: "Click to edit with custom wheel",
         clickToCopy: "Click to copy",
         noEyeDropper: "Your browser does not support the EyeDropper API",
-        newPalette: "New Palette"
+        newPalette: "New palette",
+        tabPick: "Pick",
+        tabHarmonies: "Harmonies",
+        tabPalettes: "Palettes",
+        copy: "Copy",
+        copied: "Copied",
+        editing: "Editing {name}",
+        done: "Done",
+        duplicatePalette: "Duplicate palette",
+        deletePalette: "Delete palette",
+        paletteName: "Palette name"
     },
     tr: {
-        colorPicker: "Renk Seçici",
-        pickColor: "Ekrandan Renk Seç",
-        copyAll: "Tümünü Kopyala",
+        colorPicker: "Renk seçici",
+        pickColor: "Ekrandan renk seç",
+        copyAll: "Tümünü kopyala",
         analogous: "Benzer",
         complementary: "Tamamlayıcı",
         splitComplementary: "Bölünmüş Tamamlayıcı",
         triadic: "Üçlü",
         tetradic: "Dörtlü",
-        createNewPalette: "Yeni Palet Oluştur",
+        createNewPalette: "Yeni palet",
         noPalettes: "Henüz palet oluşturulmadı.",
         clickToEdit: "Özel tekerlek ile düzenlemek için tıklayın",
         clickToCopy: "Kopyalamak için tıklayın",
         noEyeDropper: "Tarayıcınız EyeDropper API'yi desteklemiyor",
-        newPalette: "Yeni Palet"
+        newPalette: "Yeni palet",
+        tabPick: "Seç",
+        tabHarmonies: "Uyumlar",
+        tabPalettes: "Paletler",
+        copy: "Kopyala",
+        copied: "Kopyalandı",
+        editing: "Düzenleniyor: {name}",
+        done: "Bitti",
+        duplicatePalette: "Paleti çoğalt",
+        deletePalette: "Paleti sil",
+        paletteName: "Palet adı"
     },
     de: {
         colorPicker: "Farbauswahl",
@@ -142,7 +162,17 @@ const pluginTranslations = {
         clickToEdit: "Klicken, um mit benutzerdefiniertem Rad zu bearbeiten",
         clickToCopy: "Klicken zum Kopieren",
         noEyeDropper: "Ihr Browser unterstützt die EyeDropper-API nicht",
-        newPalette: "Neue Palette"
+        newPalette: "Neue Palette",
+        tabPick: "Wählen",
+        tabHarmonies: "Harmonien",
+        tabPalettes: "Paletten",
+        copy: "Kopieren",
+        copied: "Kopiert",
+        editing: "Bearbeiten: {name}",
+        done: "Fertig",
+        duplicatePalette: "Palette duplizieren",
+        deletePalette: "Palette löschen",
+        paletteName: "Palettenname"
     },
     ar: {
         colorPicker: "منتقي الألوان",
@@ -158,7 +188,17 @@ const pluginTranslations = {
         clickToEdit: "انقر للتحرير بعجلة مخصصة",
         clickToCopy: "انقر للنسخ",
         noEyeDropper: "متصفحك لا يدعم واجهة برمجة تطبيقات EyeDropper",
-        newPalette: "لوحة ألوان جديدة"
+        newPalette: "لوحة ألوان جديدة",
+        tabPick: "اختيار",
+        tabHarmonies: "التناسق",
+        tabPalettes: "اللوحات",
+        copy: "نسخ",
+        copied: "تم النسخ",
+        editing: "تعديل: {name}",
+        done: "تم",
+        duplicatePalette: "تكرار اللوحة",
+        deletePalette: "حذف اللوحة",
+        paletteName: "اسم اللوحة"
     },
     zh: {
         colorPicker: "拾色器",
@@ -174,7 +214,17 @@ const pluginTranslations = {
         clickToEdit: "点击使用自定义色轮编辑",
         clickToCopy: "点击复制",
         noEyeDropper: "您的浏览器不支持 EyeDropper API",
-        newPalette: "新调色板"
+        newPalette: "新调色板",
+        tabPick: "选取",
+        tabHarmonies: "配色",
+        tabPalettes: "调色板",
+        copy: "复制",
+        copied: "已复制",
+        editing: "正在编辑：{name}",
+        done: "完成",
+        duplicatePalette: "复制调色板",
+        deletePalette: "删除调色板",
+        paletteName: "调色板名称"
     },
     fr: {
         colorPicker: "Sélecteur de couleurs",
@@ -190,7 +240,17 @@ const pluginTranslations = {
         clickToEdit: "Cliquez pour éditer avec la roue personnalisée",
         clickToCopy: "Cliquez pour copier",
         noEyeDropper: "Votre navigateur ne prend pas en charge l'API EyeDropper",
-        newPalette: "Nouvelle palette"
+        newPalette: "Nouvelle palette",
+        tabPick: "Choisir",
+        tabHarmonies: "Harmonies",
+        tabPalettes: "Palettes",
+        copy: "Copier",
+        copied: "Copié",
+        editing: "Modification : {name}",
+        done: "Terminé",
+        duplicatePalette: "Dupliquer la palette",
+        deletePalette: "Supprimer la palette",
+        paletteName: "Nom de la palette"
     },
     hi: {
         colorPicker: "कलर पिकर",
@@ -206,7 +266,17 @@ const pluginTranslations = {
         clickToEdit: "कस्टम व्हील के साथ संपादित करने के लिए क्लिक करें",
         clickToCopy: "कॉपी करने के लिए क्लिक करें",
         noEyeDropper: "आपका ब्राउज़र EyeDropper API का समर्थन नहीं करता है",
-        newPalette: "नया पैलेट"
+        newPalette: "नया पैलेट",
+        tabPick: "चुनें",
+        tabHarmonies: "मेल",
+        tabPalettes: "पैलेट",
+        copy: "कॉपी करें",
+        copied: "कॉपी हो गया",
+        editing: "संपादन: {name}",
+        done: "हो गया",
+        duplicatePalette: "पैलेट की प्रति बनाएँ",
+        deletePalette: "पैलेट हटाएँ",
+        paletteName: "पैलेट का नाम"
     },
     es: {
         colorPicker: "Selector de colores",
@@ -222,7 +292,17 @@ const pluginTranslations = {
         clickToEdit: "Haz clic para editar con rueda personalizada",
         clickToCopy: "Haz clic para copiar",
         noEyeDropper: "Tu navegador no soporta la API EyeDropper",
-        newPalette: "Nueva paleta"
+        newPalette: "Nueva paleta",
+        tabPick: "Elegir",
+        tabHarmonies: "Armonías",
+        tabPalettes: "Paletas",
+        copy: "Copiar",
+        copied: "Copiado",
+        editing: "Editando: {name}",
+        done: "Listo",
+        duplicatePalette: "Duplicar paleta",
+        deletePalette: "Eliminar paleta",
+        paletteName: "Nombre de la paleta"
     },
     ja: {
         colorPicker: "カラーピッカー",
@@ -238,7 +318,17 @@ const pluginTranslations = {
         clickToEdit: "カスタムホイールで編集するにはクリック",
         clickToCopy: "クリックしてコピー",
         noEyeDropper: "お使いのブラウザはEyeDropper APIをサポートしていません",
-        newPalette: "新しいパレット"
+        newPalette: "新しいパレット",
+        tabPick: "選択",
+        tabHarmonies: "配色",
+        tabPalettes: "パレット",
+        copy: "コピー",
+        copied: "コピーしました",
+        editing: "編集中：{name}",
+        done: "完了",
+        duplicatePalette: "パレットを複製",
+        deletePalette: "パレットを削除",
+        paletteName: "パレット名"
     },
     ru: {
         colorPicker: "Выбор цвета",
@@ -254,7 +344,17 @@ const pluginTranslations = {
         clickToEdit: "Нажмите, чтобы изменить с помощью колеса",
         clickToCopy: "Нажмите, чтобы скопировать",
         noEyeDropper: "Ваш браузер не поддерживает API EyeDropper",
-        newPalette: "Новая палитра"
+        newPalette: "Новая палитра",
+        tabPick: "Выбор",
+        tabHarmonies: "Гармонии",
+        tabPalettes: "Палитры",
+        copy: "Копировать",
+        copied: "Скопировано",
+        editing: "Правка: {name}",
+        done: "Готово",
+        duplicatePalette: "Дублировать палитру",
+        deletePalette: "Удалить палитру",
+        paletteName: "Название палитры"
     }
 };
 
@@ -311,6 +411,67 @@ const readSavedColor = () => {
         return isHexColor(v) ? v : null;
     } catch (e) { return null; }
 };
+
+const KBP_CSS = `
+.kbp-shell{position:absolute;overflow:hidden;display:flex;flex-direction:column;padding:20px;box-sizing:border-box;font-family:var(--kb-font,inherit)}
+.kbp-shell button{cursor:pointer;border:0;font-family:inherit}
+.kbp-shell button:focus-visible,.kbp-shell input:focus-visible{outline:2px solid var(--kb-accent,#8b9cff);outline-offset:2px}
+.kbp-icon{font-family:'Material Symbols Rounded','Material Symbols Outlined';font-variation-settings:'FILL' 0,'wght' 400;font-weight:400;line-height:1;flex:none}
+.kbp-icon--fill{font-variation-settings:'FILL' 1,'wght' 400}
+.kbp-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex:none}
+.kbp-hicon{width:44px;height:44px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--kb-bg-container,var(--theme-accent-glow,rgba(99,102,241,.18)));color:var(--kb-on-container,var(--kb-accent,#8b9cff))}
+.kbp-title{flex:1;min-width:0;font-family:var(--kb-font-display,inherit);font-size:19px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbp-circle{width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--kb-bg-inset,rgba(255,255,255,.06));color:var(--kb-fg-1,#f2f3f7)}
+.kbp-circle--accent{background:var(--kb-bg-container,var(--theme-accent-glow,rgba(99,102,241,.18)));color:var(--kb-on-container,var(--kb-accent,#8b9cff))}
+.kbp-circle--sm{width:32px;height:32px;color:var(--kb-fg-2,#b4b8c6)}
+.kbp-circle--danger{color:var(--kb-danger,#ff8a80)}
+.kbp-circle:hover,.kbp-cell:hover,.kbp-pal-sw:hover{filter:brightness(1.12)}
+.kbp-seg{display:flex;gap:4px;padding:4px;border-radius:999px;margin-bottom:16px;flex:none;background:var(--kb-bg-inset,rgba(255,255,255,.06))}
+.kbp-seg button{flex:1;min-width:0;height:36px;border-radius:999px;padding:0 6px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;color:var(--kb-fg-2,#b4b8c6)}
+.kbp-seg button:hover{color:var(--kb-fg-1,#f2f3f7)}
+.kbp-seg button[aria-selected=true]{background:var(--kb-bg-container,var(--theme-accent-glow,rgba(99,102,241,.25)));color:var(--kb-on-container,var(--kb-fg-1,#f2f3f7))}
+.kbp-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;margin:0 -12px;padding:0 12px}
+.kbp-col{display:flex;flex-direction:column;gap:12px}
+.kbp-sat{position:relative;height:196px;flex:none;border-radius:20px;cursor:crosshair;touch-action:none}
+.kbp-sat-w{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(to right,#fff,transparent)}
+.kbp-sat-b{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(to top,#000,transparent)}
+.kbp-thumb{position:absolute;width:20px;height:20px;box-sizing:border-box;border:3px solid #fff;border-radius:999px;transform:translate(-50%,50%);pointer-events:none;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.kbp-hue{position:relative;height:16px;flex:none;border-radius:999px;cursor:pointer;margin:4px 0;background:linear-gradient(to right,#ff0000 0%,#ffff00 17%,#00ff00 33%,#00ffff 50%,#0000ff 67%,#ff00ff 83%,#ff0000 100%)}
+.kbp-hue-thumb{position:absolute;top:50%;width:22px;height:22px;box-sizing:border-box;border:3px solid #fff;border-radius:999px;background:transparent;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.kbp-card{background:var(--kb-bg-tile,var(--theme-surface,#242833));border-radius:24px;padding:12px}
+.kbp-hero{display:flex;align-items:center;gap:12px;background:var(--kb-bg-inset,rgba(255,255,255,.06));padding:8px 8px 8px 8px;border-radius:999px}
+.kbp-chip{width:44px;height:44px;border-radius:999px;flex:none;box-sizing:border-box;border:2px solid var(--kb-stroke-control,rgba(255,255,255,.3))}
+.kbp-hex{flex:1;min-width:0;height:44px;border:0;outline:none;background:transparent;text-align:left;text-transform:uppercase;color:var(--kb-fg-1,#f2f3f7);font-family:var(--kb-font-display,inherit);font-size:24px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.kbp-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;flex:none;border-radius:999px;font-size:15px;font-weight:600;background:var(--kb-accent,var(--theme-primary,#8b9cff));color:var(--kb-on-accent,#101218)}
+.kbp-primary:hover{filter:brightness(1.08)}
+.kbp-card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-height:32px}
+.kbp-card-title{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--kb-fg-1,#f2f3f7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbp-text-btn{height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:transparent;color:var(--kb-accent-text,var(--kb-accent,#8b9cff));white-space:nowrap}
+.kbp-text-btn:hover{background:var(--kb-bg-inset,rgba(255,255,255,.06))}
+.kbp-strip{display:flex;gap:2px;border-radius:16px;overflow:hidden}
+.kbp-cell{flex:1;min-width:0;height:56px;display:flex;align-items:flex-end;justify-content:center;padding:0 2px 8px;font-family:var(--kb-font,inherit);font-size:11px;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.kbp-name{flex:1;min-width:0;height:32px;border:0;outline:none;background:transparent;padding:0 4px;font-size:15px;font-weight:600;color:var(--kb-fg-1,#f2f3f7);font-family:inherit}
+.kbp-pal{display:flex;gap:6px}
+.kbp-pal-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.kbp-pal-sw{width:100%;height:40px;border-radius:14px;box-sizing:border-box;border:2px solid var(--kb-stroke-subtle,rgba(255,255,255,.12))}
+.kbp-pal-sw--on{border-color:var(--kb-accent,#8b9cff);box-shadow:0 0 0 2px var(--kb-accent,#8b9cff)}
+.kbp-pal-hex{width:100%;min-width:0;box-sizing:border-box;height:24px;border:0;outline:none;border-radius:999px;text-align:center;text-transform:uppercase;background:var(--kb-bg-inset,rgba(255,255,255,.06));color:var(--kb-fg-2,#b4b8c6);font-family:var(--kb-font,inherit);font-size:9px;font-weight:600;font-variant-numeric:tabular-nums;padding:0}
+.kbp-edit{display:flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 14px;border-radius:999px;flex:none;background:var(--kb-bg-container,var(--theme-accent-glow,rgba(99,102,241,.25)));color:var(--kb-on-container,var(--kb-fg-1,#f2f3f7))}
+.kbp-edit-text{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbp-edit-done{height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--kb-bg-shell,#1b1e27);color:var(--kb-fg-1,#f2f3f7)}
+.kbp-empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding:36px 0;font-size:14px;color:var(--kb-fg-2,#b4b8c6);text-align:center}
+.kbp-empty-ic{width:56px;height:56px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:var(--kb-bg-container,var(--theme-accent-glow,rgba(99,102,241,.18)));color:var(--kb-on-container,var(--kb-accent,#8b9cff))}
+.kbp-scroll{scrollbar-width:thin;scrollbar-color:var(--kb-stroke-control,rgba(255,255,255,.2)) transparent}
+`;
+(function ensureKbpStyle() {
+    try {
+        if (document.getElementById('kbp-style')) return;
+        const el = document.createElement('style');
+        el.id = 'kbp-style';
+        el.textContent = KBP_CSS;
+        document.head.appendChild(el);
+    } catch (e) { /* ignore */ }
+})();
 
 const ColorPickerPanel = ({ onClose, anchorRect }) => {
     // Use KoBar's global store directly, or fallback to sensible defaults
@@ -452,7 +613,7 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
     const getPopupStyle = () => {
         if (!anchorRect) return { display: 'none' };
         
-        const popupHeight = 500;
+        const popupHeight = 560;
         const popupWidth = 340;
         const screenHeight = screenBounds?.height ?? 800;
         const screenWidth = screenBounds?.width ?? 1200;
@@ -528,8 +689,8 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
             if (!popupRef.current || !anchorRect || !isSmartRef.current) return;
             const newX = e.detail.x;
             const newY = e.detail.y;
-            const popupHeight = 450;
-            const popupWidth = 320;
+            const popupHeight = 560;
+            const popupWidth = 340;
             
             const screenXInViewport = (screenBounds?.x ?? 0) - (window.screenX + eyeDropperOffset.x);
             const screenYInViewport = (screenBounds?.y ?? 0) - (window.screenY + eyeDropperOffset.y);
@@ -608,223 +769,237 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
         ];
     };
 
-    const renderColorBox = (hex, index) => {
-        const fg = getContrastColor(hex);
-        return (
-            <button
-                key={`${hex}-${index}`}
-                onClick={() => copyColor(hex)}
-                className="flex-1 min-w-0 flex items-end justify-center cursor-pointer"
-                style={{ height: 56, borderRadius: 14, padding: 6, backgroundColor: hex, border: '1px solid var(--kb-stroke-subtle, rgba(255,255,255,0.1))' }}
-                title={t('clickToCopy')}
-            >
-                <span style={{ maxWidth: '100%', padding: '2px 6px', borderRadius: 8, fontSize: 10, fontWeight: 600, fontFamily: MONO_FONT, lineHeight: '14px', backgroundColor: fg === '#000000' ? 'rgba(255,255,255,0.78)' : 'rgba(0,0,0,0.55)', color: fg === '#000000' ? '#000000' : '#FFFFFF', overflow: 'hidden' }}>{hex}</span>
-            </button>
-        );
+    const [copiedKey, setCopiedKey] = useState(null);
+    const copiedTimer = useRef(null);
+    useEffect(() => () => { if (copiedTimer.current) clearTimeout(copiedTimer.current); }, []);
+    // Presentation only: runs the unchanged copy path, then flashes a "Copied" state for 1.5 s.
+    const copyWithFeedback = (hex, key) => {
+        copyColor(hex);
+        setCopiedKey(key);
+        if (copiedTimer.current) clearTimeout(copiedTimer.current);
+        copiedTimer.current = setTimeout(() => setCopiedKey(null), 1500);
+    };
+    const copyAllWithFeedback = (hexes, key) => {
+        copyColors(hexes);
+        setCopiedKey(key);
+        if (copiedTimer.current) clearTimeout(copiedTimer.current);
+        copiedTimer.current = setTimeout(() => setCopiedKey(null), 1500);
     };
 
     const harmonies = generateHarmonies(currentColor);
+    const editedPalette = editingPalette ? colorPalettes.find(p => p.id === editingPalette.id) : null;
+    const icon = (name, size, fill) => (
+        <span className={'kbp-icon' + (fill ? ' kbp-icon--fill' : '')} aria-hidden="true" style={{ fontSize: size }}>{name}</span>
+    );
 
+    const renderSwatchStrip = (hexes, keyPrefix) => (
+        <div className="kbp-strip">
+            {hexes.map((hex, index) => {
+                const fg = getContrastColor(hex);
+                const key = `${keyPrefix}-${index}`;
+                return (
+                    <button
+                        key={`${hex}-${index}`}
+                        onClick={() => copyWithFeedback(hex, key)}
+                        className="kbp-cell"
+                        style={{ backgroundColor: hex, color: fg === '#000000' ? '#101218' : '#ffffff' }}
+                        title={t('clickToCopy')}
+                        aria-label={`${t('copy')} ${hex}`}
+                    >
+                        {copiedKey === key ? t('copied') : hex}
+                    </button>
+                );
+            })}
+        </div>
+    );
+
+    const tabs = [['wheel', t('tabPick')], ['harmonies', t('tabHarmonies')], ['palettes', t('tabPalettes')]];
     return (
         <div
             ref={popupRef}
-            className="pointer-events-auto overflow-hidden"
-            style={{ ...getPopupStyle(), width: 340, padding: 20 }}
+            className="kbp-shell pointer-events-auto"
+            style={{ ...getPopupStyle(), width: 340, height: 560 }}
         >
-            <div className="flex items-center" style={{ gap: 12, marginBottom: 16 }}>
-                <div
-                    className="flex items-center justify-center shrink-0"
-                    style={{ width: 44, height: 44, borderRadius: 15, background: 'var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))', color: 'var(--kb-accent, var(--theme-primary, #8b9cff))' }}
-                >
-                    <span className="material-symbols-outlined" style={iconStyle(true, 24)}>palette</span>
-                </div>
-                <div className="flex-1 min-w-0 drag-region" style={{ fontFamily: 'var(--kb-font-display, inherit)', fontSize: 19, fontWeight: 600, lineHeight: 1.2 }}>{t('colorPicker')}</div>
+            <div className="kbp-head">
+                <div className="kbp-hicon">{icon('palette', 24, true)}</div>
+                <div className="kbp-title drag-region">{t('colorPicker')}</div>
                 <button
                     onClick={handleEyeDropper}
-                    className="flex items-center justify-center shrink-0 no-drag-region"
-                    style={{ width: 36, height: 36, borderRadius: 999, background: 'var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))', color: 'var(--kb-accent, var(--theme-primary, #8b9cff))' }}
+                    className="kbp-circle kbp-circle--accent no-drag-region"
                     title={t('pickColor')}
                     aria-label={t('pickColor')}
                 >
-                    <span className="material-symbols-outlined" style={iconStyle(false, 20)}>colorize</span>
+                    {icon('colorize', 20)}
                 </button>
                 <button
                     onClick={onClose}
-                    className="flex items-center justify-center shrink-0 no-drag-region"
-                    style={{ width: 36, height: 36, borderRadius: 999, background: 'var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))', color: 'var(--kb-on-container, var(--kb-fg-1, #f2f3f7))' }}
+                    className="kbp-circle no-drag-region"
                     title={colorLabels().close}
                     aria-label={colorLabels().close}
                 >
-                    <span className="material-symbols-outlined" style={iconStyle(false, 20)}>close</span>
+                    {icon('close', 20)}
                 </button>
             </div>
 
-            <div className="flex" role="tablist" style={{ gap: 4, marginBottom: 16, padding: 4, borderRadius: 999, background: 'var(--kb-bg-inset, rgba(255,255,255,0.06))' }}>
-                {[['wheel', 'Wheel & Harmonies'], ['palettes', 'Palettes']].map(([id, text]) => (
+            <div className="kbp-seg" role="tablist">
+                {tabs.map(([id, text]) => (
                     <button
                         key={id}
+                        role="tab"
+                        aria-selected={activeTab === id}
+                        aria-pressed={activeTab === id}
                         onClick={() => {
                             setActiveTab(id);
+                            // Same behaviour as before: choosing the Pick tab by hand ends palette editing.
                             if (id === 'wheel') setEditingPalette(null);
                         }}
-                        aria-pressed={activeTab === id}
-                        className="flex-1 no-drag-region"
-                        style={{
-                            height: 36, borderRadius: 999, fontSize: 13, fontWeight: 600,
-                            background: activeTab === id ? 'var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))' : 'transparent',
-                            color: activeTab === id ? 'var(--kb-on-container, var(--kb-accent, #c7d0ff))' : 'var(--kb-fg-2, #b4b8c6)'
-                        }}
+                        className="no-drag-region"
                     >
                         {text}
                     </button>
                 ))}
             </div>
 
-            {activeTab === 'wheel' ? (
-                <div className="flex flex-col gap-4">
-                    <div className="flex flex-col items-center">
-                        <div 
+            <div className="kbp-body kbp-scroll">
+                {activeTab === 'wheel' && (
+                    <div className="kbp-col">
+                        {editingPalette && editedPalette && (
+                            <div className="kbp-edit">
+                                {icon('edit', 18)}
+                                <span className="kbp-edit-text">{t('editing').replace('{name}', editedPalette.name)}</span>
+                                <button className="kbp-edit-done no-drag-region" onClick={() => setEditingPalette(null)}>{t('done')}</button>
+                            </div>
+                        )}
+                        <div
                             ref={satRectRef}
-                            className="w-full relative cursor-crosshair overflow-hidden"
-                            style={{ height: 128, borderRadius: 16, backgroundColor: `hsl(${hsv[0]}, 100%, 50%)` }}
+                            className="kbp-sat"
+                            style={{ backgroundColor: `hsl(${hsv[0]}, 100%, 50%)` }}
                             onMouseDown={(e) => { setIsDraggingSat(true); handleSatMove(e); }}
                             onTouchStart={(e) => { setIsDraggingSat(true); handleSatMove(e); }}
                         >
-                            <div className="absolute inset-0 bg-gradient-to-r from-white to-transparent"></div>
-                            <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
-                            <div 
-                                className="absolute w-3 h-3 border-2 border-white rounded-full shadow-lg -translate-x-1/2 translate-y-1/2 pointer-events-none"
-                                style={{ 
-                                    left: `${hsv[1]}%`, 
-                                    bottom: `${hsv[2]}%`,
-                                    backgroundColor: currentColor
-                                }}
-                            ></div>
+                            <div className="kbp-sat-w"></div>
+                            <div className="kbp-sat-b"></div>
+                            <div className="kbp-thumb" style={{ left: `${hsv[1]}%`, bottom: `${hsv[2]}%`, backgroundColor: currentColor }}></div>
                         </div>
-
-                        <div 
+                        <div
                             ref={hueRectRef}
-                            className="w-full h-3 mt-4 rounded-full relative cursor-pointer"
-                            style={{ 
-                                background: 'linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)' 
-                            }}
+                            className="kbp-hue"
                             onMouseDown={(e) => { setIsDraggingHue(true); handleHueMove(e); }}
                             onTouchStart={(e) => { setIsDraggingHue(true); handleHueMove(e); }}
                         >
-                            <div 
-                                className="absolute w-4 h-4 bg-white border-2 border-white rounded-full -top-0.5 -translate-x-1/2 pointer-events-none"
-                                style={{ left: `${(hsv[0] / 360) * 100}%` }}
-                            ></div>
+                            <div className="kbp-hue-thumb" style={{ left: `${(hsv[0] / 360) * 100}%` }}></div>
                         </div>
 
-                        <div className="flex items-center gap-3 w-full mt-4">
-                            <div
-                                className="shrink-0"
-                                style={{ width: 40, height: 40, borderRadius: 999, backgroundColor: currentColor, border: '2px solid var(--kb-stroke-control, rgba(255,255,255,0.3))' }}
-                            ></div>
+                        <div className="kbp-card kbp-hero">
+                            <div className="kbp-chip" style={{ backgroundColor: currentColor }}></div>
                             <input
                                 type="text"
                                 aria-label="HEX"
-                                className="flex-1 min-w-0 uppercase text-center outline-none no-drag-region"
-                                style={{ height: 40, borderRadius: 14, background: 'var(--kb-bg-inset, rgba(255,255,255,0.06))', color: 'var(--kb-fg-1, #f2f3f7)', border: 'none', fontFamily: MONO_FONT, fontSize: 15, fontWeight: 600, letterSpacing: '0.08em', fontVariantNumeric: 'tabular-nums' }}
+                                className="kbp-hex no-drag-region"
                                 value={currentColor}
+                                maxLength={7}
+                                spellCheck={false}
                                 onChange={(e) => setCurrentColor(e.target.value.toUpperCase())}
                             />
                         </div>
+                        <button
+                            className="kbp-primary no-drag-region"
+                            onClick={() => copyWithFeedback(currentColor, 'hero')}
+                        >
+                            {icon(copiedKey === 'hero' ? 'check' : 'content_copy', 20)}
+                            {copiedKey === 'hero' ? t('copied') : t('copy')}
+                        </button>
                     </div>
+                )}
 
-                    <div style={{ height: 1, width: "100%", background: "var(--kb-stroke-subtle, rgba(255,255,255,0.08))" }}></div>
-
-                    <div className="h-64 overflow-y-auto pr-2 custom-scrollbar flex flex-col gap-4">
+                {activeTab === 'harmonies' && (
+                    <div className="kbp-col">
                         {harmonies.map((harmony, i) => (
-                            <div key={i}>
-                                <div className="flex justify-between items-center mb-2">
-                                    <span style={{ fontSize: 12, color: "var(--kb-fg-2, #b4b8c6)" }}>{harmony.name}</span>
-                                    <button 
-                                        onClick={() => copyColors(harmony.colors)}
-                                        className="no-drag-region"
-                                        style={{ height: 28, padding: '0 10px', borderRadius: 999, fontSize: 12, fontWeight: 600, background: 'transparent', color: 'var(--kb-accent, var(--theme-primary, #8b9cff))' }}
-                                    >
-                                        {t('copyAll')}
+                            <div key={i} className="kbp-card">
+                                <div className="kbp-card-head">
+                                    <span className="kbp-card-title">{harmony.name}</span>
+                                    <button className="kbp-text-btn no-drag-region" onClick={() => copyAllWithFeedback(harmony.colors, `all-${i}`)}>
+                                        {copiedKey === `all-${i}` ? t('copied') : t('copyAll')}
                                     </button>
                                 </div>
-                                <div className="flex gap-1">
-                                    {harmony.colors.map((hex, idx) => renderColorBox(hex, idx))}
-                                </div>
+                                {renderSwatchStrip(harmony.colors, `h${i}`)}
                             </div>
                         ))}
                     </div>
-                </div>
-            ) : (
-                <div className="flex flex-col gap-3 h-80 overflow-y-auto pr-2 custom-scrollbar">
-                    <button 
-                        onClick={() => addPalette({ id: Date.now().toString(), name: t('newPalette'), colors: ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF'] })}
-                        className="w-full flex items-center justify-center gap-2 no-drag-region"
-                        style={{ height: 44, borderRadius: 999, fontSize: 14, fontWeight: 600, background: 'var(--kb-accent, var(--theme-primary, #8b9cff))', color: 'var(--kb-on-accent, #101218)' }}
-                    >
-                        <span className="material-symbols-outlined" style={iconStyle(false, 20)}>add</span>
-                        {t('createNewPalette')}
-                    </button>
+                )}
 
-                    {colorPalettes.length === 0 ? (
-                        <div className="text-center text-sm mt-8" style={{ color: "var(--kb-fg-2, #b4b8c6)" }}>{t('noPalettes')}</div>
-                    ) : (
-                        colorPalettes.map(palette => (
-                            <div key={palette.id} style={{ background: 'var(--kb-bg-tile, var(--theme-surface, #242833))', borderRadius: 24, padding: 12 }}>
-                                <div className="flex justify-between items-center mb-2">
-                                    <input 
-                                        type="text"
-                                        className="bg-transparent text-sm font-medium outline-none w-full"
-                                        style={{ color: "var(--kb-fg-1, #f2f3f7)" }}
-                                        value={palette.name}
-                                        onChange={(e) => updatePalette(palette.id, { name: e.target.value })}
-                                    />
-                                    <div className="flex gap-1">
-                                        <button onClick={() => duplicatePalette(palette.id)} className="flex items-center justify-center no-drag-region" style={{ width: 32, height: 32, borderRadius: 999, background: 'var(--kb-bg-inset, rgba(255,255,255,0.06))', color: 'var(--kb-fg-2, #b4b8c6)' }}>
-                                            <span className="material-symbols-outlined" style={iconStyle(false, 18)}>content_copy</span>
+                {activeTab === 'palettes' && (
+                    <div className="kbp-col">
+                        <button
+                            onClick={() => addPalette({ id: Date.now().toString(), name: t('newPalette'), colors: ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF'] })}
+                            className="kbp-primary no-drag-region"
+                        >
+                            {icon('add', 20)}
+                            {t('createNewPalette')}
+                        </button>
+
+                        {colorPalettes.length === 0 ? (
+                            <div className="kbp-empty">
+                                <div className="kbp-empty-ic">{icon('palette', 28)}</div>
+                                <span>{t('noPalettes')}</span>
+                            </div>
+                        ) : (
+                            colorPalettes.map(palette => (
+                                <div key={palette.id} className="kbp-card">
+                                    <div className="kbp-card-head">
+                                        <input
+                                            type="text"
+                                            className="kbp-name no-drag-region"
+                                            aria-label={t('paletteName')}
+                                            value={palette.name}
+                                            onChange={(e) => updatePalette(palette.id, { name: e.target.value })}
+                                        />
+                                        <button onClick={() => duplicatePalette(palette.id)} className="kbp-circle kbp-circle--sm no-drag-region" title={t('duplicatePalette')} aria-label={t('duplicatePalette')}>
+                                            {icon('content_copy', 18)}
                                         </button>
-                                        <button onClick={() => deletePalette(palette.id)} className="flex items-center justify-center no-drag-region" style={{ width: 32, height: 32, borderRadius: 999, background: 'var(--kb-bg-inset, rgba(255,255,255,0.06))', color: 'var(--kb-danger, #ff8a80)' }}>
-                                            <span className="material-symbols-outlined" style={iconStyle(false, 18)}>delete</span>
+                                        <button onClick={() => deletePalette(palette.id)} className="kbp-circle kbp-circle--sm kbp-circle--danger no-drag-region" title={t('deletePalette')} aria-label={t('deletePalette')}>
+                                            {icon('delete', 18)}
                                         </button>
                                     </div>
-                                </div>
-                                <div className="flex gap-2">
-                                    {palette.colors.map((hex, index) => (
-                                        <div key={index} className="flex flex-col gap-1 flex-1">
-                                            <div 
-                                                className="cursor-pointer relative group flex items-center justify-center overflow-hidden mx-auto"
-                                                style={{ width: 40, height: 40, borderRadius: 999, backgroundColor: hex, border: editingPalette?.id === palette.id && editingPalette?.index === index ? '3px solid var(--kb-accent, var(--theme-primary, #8b9cff))' : '2px solid var(--kb-stroke-control, rgba(255,255,255,0.3))' }}
-                                                onClick={() => {
-                                                    setCurrentColor(hex);
-                                                    setEditingPalette({ id: palette.id, index });
-                                                    setActiveTab('wheel');
-                                                }}
-                                                title={t('clickToEdit')}
-                                            >
-                                                <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors flex items-center justify-center">
-                                                    <span className="material-symbols-outlined text-white opacity-0 group-hover:opacity-100 text-sm transition-opacity">edit</span>
+                                    <div className="kbp-pal">
+                                        {palette.colors.map((hex, index) => {
+                                            const selected = editingPalette?.id === palette.id && editingPalette?.index === index;
+                                            return (
+                                                <div key={index} className="kbp-pal-col">
+                                                    <button
+                                                        className={'kbp-pal-sw' + (selected ? ' kbp-pal-sw--on' : '')}
+                                                        style={{ backgroundColor: hex }}
+                                                        onClick={() => {
+                                                            setCurrentColor(hex);
+                                                            setEditingPalette({ id: palette.id, index });
+                                                            setActiveTab('wheel');
+                                                        }}
+                                                        title={t('clickToEdit')}
+                                                        aria-label={`${t('clickToEdit')} ${hex}`}
+                                                    ></button>
+                                                    <input
+                                                        type="text"
+                                                        aria-label={hex}
+                                                        value={hex}
+                                                        onChange={(e) => {
+                                                            const newColors = [...palette.colors];
+                                                            newColors[index] = e.target.value.toUpperCase();
+                                                            updatePalette(palette.id, { colors: newColors });
+                                                        }}
+                                                        maxLength={7}
+                                                        spellCheck={false}
+                                                        className="kbp-pal-hex no-drag-region"
+                                                    />
                                                 </div>
-                                            </div>
-                                            <input 
-                                                type="text" 
-                                                value={hex}
-                                                onChange={(e) => {
-                                                    const newColors = [...palette.colors];
-                                                    newColors[index] = e.target.value.toUpperCase();
-                                                    updatePalette(palette.id, { colors: newColors });
-                                                }}
-                                                maxLength={7}
-                                                className="text-center outline-none w-full uppercase"
-                                                style={{ background: "var(--kb-bg-inset, rgba(255,255,255,0.06))", borderRadius: 10, height: 24, fontFamily: MONO_FONT, fontSize: 10, color: "var(--kb-fg-2, #b4b8c6)" }}
-                                            />
-                                        </div>
-                                    ))}
+                                            );
+                                        })}
+                                    </div>
                                 </div>
-                            </div>
-                        ))
-                    )}
-                </div>
-            )}
+                            ))
+                        )}
+                    </div>
+                )}
+            </div>
         </div>
     );
 };
@@ -839,10 +1014,14 @@ window.KoBarExtensions.registerSidebarButton({
         // Presentational only: a 28px swatch of the last picked colour (no colour picked yet: palette icon).
         render: () => lastPickedColor
             ? React.createElement('div', {
-                style: { width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }
-            }, React.createElement('div', {
-                style: { width: 28, height: 28, borderRadius: 999, backgroundColor: lastPickedColor, border: '2px solid var(--kb-stroke-control, rgba(255,255,255,0.3))', boxSizing: 'border-box' }
-            }))
+                style: { width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, pointerEvents: 'none' }
+            },
+                React.createElement('div', {
+                    style: { width: 28, height: 28, borderRadius: 999, backgroundColor: lastPickedColor, border: '2px solid var(--kb-stroke-control, rgba(255,255,255,0.3))', boxSizing: 'border-box' }
+                }),
+                React.createElement('span', {
+                    style: { fontSize: 10, fontWeight: 600, lineHeight: '12px', letterSpacing: '0.02em', fontVariantNumeric: 'tabular-nums', color: 'var(--kb-fg-2, #b4b8c6)' }
+                }, lastPickedColor))
             : React.createElement('div', {
                 style: { width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', color: 'var(--kb-fg-1, #f2f3f7)' }
             }, React.createElement('span', { className: 'material-symbols-outlined', style: iconStyle(false, 24) }, 'palette'))
