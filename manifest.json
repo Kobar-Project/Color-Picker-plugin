@@ -31,5 +31,11 @@
     "https://raw.githubusercontent.com/Kobar-Project/KoBar-Assets/main/Plugins%20images/Color%20picker/Color-Picker2.png",
     "https://raw.githubusercontent.com/Kobar-Project/KoBar-Assets/main/Plugins%20images/Color%20picker/Color-Picker3.png"
   ],
+  "bar": {
+    "tile": {
+      "template": "custom",
+      "sensitive": false
+    }
+  },
   "apiVersion": "1.0.0"
 }

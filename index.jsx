@@ -258,6 +258,60 @@ const pluginTranslations = {
     }
 };
 
+const ICON_FONT = "'Material Symbols Rounded', 'Material Symbols Outlined'";
+const iconStyle = (fill, size) => ({
+    fontFamily: ICON_FONT,
+    fontVariationSettings: `'FILL' ${fill ? 1 : 0}, 'wght' 400`,
+    fontSize: size
+});
+const MONO_FONT = "ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace";
+
+const COLOR_BTN_ID = 'kobar-colorpicker-plugin-btn';
+const COLOR_KEY = 'kobar-plugin-colorpicker-color';
+const COLOR_TILE_LABELS = {
+    en: { none: 'Color picker', last: 'Color picker — last color {hex}', close: 'Close' },
+    tr: { none: 'Renk seçici', last: 'Renk seçici — son renk {hex}', close: 'Kapat' },
+    de: { none: 'Farbauswahl', last: 'Farbauswahl — letzte Farbe {hex}', close: 'Schließen' },
+    fr: { none: 'Sélecteur de couleur', last: 'Sélecteur de couleur — dernière couleur {hex}', close: 'Fermer' },
+    es: { none: 'Selector de color', last: 'Selector de color — último color {hex}', close: 'Cerrar' },
+    ru: { none: 'Выбор цвета', last: 'Выбор цвета — последний цвет {hex}', close: 'Закрыть' },
+    ja: { none: 'カラーピッカー', last: 'カラーピッカー — 最後の色 {hex}', close: '閉じる' },
+    zh: { none: '取色器', last: '取色器 — 最近颜色 {hex}', close: '关闭' },
+    ar: { none: 'منتقي الألوان', last: 'منتقي الألوان — آخر لون {hex}', close: 'إغلاق' },
+    hi: { none: 'रंग चयनकर्ता', last: 'रंग चयनकर्ता — अंतिम रंग {hex}', close: 'बंद करें' }
+};
+const barExt = () => {
+    const ext = window.KoBarExtensions;
+    return typeof ext?.setBarItemState === 'function' ? ext : null;
+};
+let barLocale = null;
+let lastPickedColor = null;
+const isHexColor = (v) => typeof v === 'string' && /^#[0-9A-Fa-f]{6}$/.test(v);
+const colorLabels = () => {
+    const lang = barLocale || window.useAppStore?.getState?.().language || 'en';
+    return COLOR_TILE_LABELS[lang] || COLOR_TILE_LABELS.en;
+};
+// Presentation only: label always, the colour (via the custom tile) only once one was picked.
+const publishColorTile = (hex) => {
+    const ext = barExt();
+    if (!ext) return;
+    try {
+        const L = colorLabels();
+        if (isHexColor(hex)) {
+            lastPickedColor = hex.toUpperCase();
+            ext.setBarItemState(COLOR_BTN_ID, { label: L.last.replace('{hex}', lastPickedColor) });
+        } else {
+            ext.setBarItemState(COLOR_BTN_ID, { label: L.none });
+        }
+    } catch (e) { /* ignore */ }
+};
+const readSavedColor = () => {
+    try {
+        const v = localStorage.getItem(COLOR_KEY);
+        return isHexColor(v) ? v : null;
+    } catch (e) { return null; }
+};
+
 const ColorPickerPanel = ({ onClose, anchorRect }) => {
     // Use KoBar's global store directly, or fallback to sensible defaults
     const store = window.useAppStore();
@@ -271,6 +325,7 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
     const setCurrentColor = (color) => {
         setCurrentColorState(color);
         localStorage.setItem('kobar-plugin-colorpicker-color', color);
+        publishColorTile(color);
     };
 
     const [colorPalettes, setColorPalettesState] = useState(() => {
@@ -397,8 +452,8 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
     const getPopupStyle = () => {
         if (!anchorRect) return { display: 'none' };
         
-        const popupHeight = 450;
-        const popupWidth = 320;
+        const popupHeight = 500;
+        const popupWidth = 340;
         const screenHeight = screenBounds?.height ?? 800;
         const screenWidth = screenBounds?.width ?? 1200;
         const offsetTop = sidebarPosition ? sidebarPosition.y : 0;
@@ -407,12 +462,11 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
         const style = {
             position: 'absolute',
             zIndex: 99999,
-            backgroundColor: design === 'style2' 
-                ? `color-mix(in srgb, var(--theme-surface) ${glassOpacity}%, transparent)` 
-                : 'var(--theme-surface)',
-            borderColor: design === 'style2' ? 'rgba(255, 255, 255, 0.1)' : 'var(--theme-border)',
-            backdropFilter: design === 'style2' ? (isMac ? 'blur(8px)' : 'blur(20px)') : 'none',
-            WebkitBackdropFilter: design === 'style2' ? (isMac ? 'blur(8px)' : 'blur(20px)') : 'none',
+            backgroundColor: 'var(--kb-bg-shell, var(--theme-bg-dark, #1b1e27))',
+            border: '1px solid var(--kb-stroke-subtle, var(--theme-border, rgba(255,255,255,0.1)))',
+            borderRadius: 32,
+            boxShadow: 'var(--kb-shadow-e3, 0 12px 32px rgba(0,0,0,0.45))',
+            color: 'var(--kb-fg-1, #f2f3f7)',
             willChange: 'transform, opacity',
             transitionProperty: 'opacity, transform, filter'
         };
@@ -558,8 +612,8 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
         <button 
             key={`${hex}-${index}`} 
             onClick={() => copyColor(hex)}
-            className="h-10 flex-1 rounded-md flex items-center justify-center font-bold text-xs shadow-inner cursor-pointer transition-transform hover:scale-105 active:scale-95 border border-black/10 text-shadow-sm"
-            style={{ backgroundColor: hex, color: getContrastColor(hex) }}
+            className="flex-1 min-w-0 flex items-center justify-center font-semibold cursor-pointer"
+            style={{ height: 40, borderRadius: 14, fontSize: 10, fontFamily: MONO_FONT, backgroundColor: hex, color: getContrastColor(hex), border: '1px solid var(--kb-stroke-subtle, rgba(255,255,255,0.1))' }}
             title={t('clickToCopy')}
         >
             {hex}
@@ -571,44 +625,56 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
     return (
         <div
             ref={popupRef}
-            className="w-80 border p-4 shadow-2xl pointer-events-auto animate-in fade-in zoom-in duration-200 overflow-hidden rounded-xl"
-            style={getPopupStyle()}
+            className="pointer-events-auto overflow-hidden"
+            style={{ ...getPopupStyle(), width: 340, padding: 20 }}
         >
-            <div className="flex justify-between items-center mb-4">
-                <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold ml-1 drag-region w-full">{t('colorPicker')}</span>
-                <div className="flex gap-1">
-                    <button 
-                        onClick={handleEyeDropper}
-                        className="w-6 h-6 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 flex items-center justify-center transition-all no-drag-region"
-                        title={t('pickColor')}
-                    >
-                        <span className="material-symbols-outlined text-[16px]">colorize</span>
-                    </button>
-                    <button 
-                        onClick={onClose}
-                        className="w-6 h-6 rounded-lg bg-white/5 text-slate-400 hover:text-white hover:bg-red-500/20 flex items-center justify-center transition-all no-drag-region"
-                    >
-                        <span className="material-symbols-outlined text-[16px]">close</span>
-                    </button>
+            <div className="flex items-center" style={{ gap: 12, marginBottom: 16 }}>
+                <div
+                    className="flex items-center justify-center shrink-0"
+                    style={{ width: 44, height: 44, borderRadius: 15, background: 'var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))', color: 'var(--kb-accent, var(--theme-primary, #8b9cff))' }}
+                >
+                    <span className="material-symbols-outlined" style={iconStyle(true, 24)}>palette</span>
                 </div>
+                <div className="flex-1 min-w-0 drag-region truncate" style={{ fontFamily: 'var(--kb-font-display, inherit)', fontSize: 19, fontWeight: 600, lineHeight: 1.2 }}>{t('colorPicker')}</div>
+                <button
+                    onClick={handleEyeDropper}
+                    className="flex items-center justify-center shrink-0 no-drag-region"
+                    style={{ width: 36, height: 36, borderRadius: 999, background: 'var(--kb-bg-inset, rgba(255,255,255,0.06))', color: 'var(--kb-accent, var(--theme-primary, #8b9cff))' }}
+                    title={t('pickColor')}
+                    aria-label={t('pickColor')}
+                >
+                    <span className="material-symbols-outlined" style={iconStyle(false, 20)}>colorize</span>
+                </button>
+                <button
+                    onClick={onClose}
+                    className="flex items-center justify-center shrink-0 no-drag-region"
+                    style={{ width: 36, height: 36, borderRadius: 999, background: 'var(--kb-bg-inset, rgba(255,255,255,0.06))', color: 'var(--kb-fg-1, #f2f3f7)' }}
+                    title={colorLabels().close}
+                    aria-label={colorLabels().close}
+                >
+                    <span className="material-symbols-outlined" style={iconStyle(false, 20)}>close</span>
+                </button>
             </div>
 
-            <div className="flex bg-black/20 p-1 rounded-lg mb-4">
-                <button 
-                    onClick={() => {
-                        setActiveTab('wheel');
-                        setEditingPalette(null);
-                    }}
-                    className={`flex-1 text-xs py-1.5 rounded-md transition-colors ${activeTab === 'wheel' ? 'bg-white/10 shadow-sm text-white' : 'text-slate-400 hover:text-white'}`}
-                >
-                    Wheel & Harmonies
-                </button>
-                <button 
-                    onClick={() => setActiveTab('palettes')}
-                    className={`flex-1 text-xs py-1.5 rounded-md transition-colors ${activeTab === 'palettes' ? 'bg-white/10 shadow-sm text-white' : 'text-slate-400 hover:text-white'}`}
-                >
-                    Palettes
-                </button>
+            <div className="flex" style={{ gap: 8, marginBottom: 16 }}>
+                {[['wheel', 'Wheel & Harmonies'], ['palettes', 'Palettes']].map(([id, text]) => (
+                    <button
+                        key={id}
+                        onClick={() => {
+                            setActiveTab(id);
+                            if (id === 'wheel') setEditingPalette(null);
+                        }}
+                        aria-pressed={activeTab === id}
+                        className="flex-1 no-drag-region"
+                        style={{
+                            height: 36, borderRadius: 999, fontSize: 13, fontWeight: 600,
+                            background: activeTab === id ? 'var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))' : 'var(--kb-bg-inset, rgba(255,255,255,0.06))',
+                            color: activeTab === id ? 'var(--kb-on-container, var(--kb-accent, #c7d0ff))' : 'var(--kb-fg-2, #b4b8c6)'
+                        }}
+                    >
+                        {text}
+                    </button>
+                ))}
             </div>
 
             {activeTab === 'wheel' ? (
@@ -616,8 +682,8 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
                     <div className="flex flex-col items-center">
                         <div 
                             ref={satRectRef}
-                            className="w-full h-32 relative cursor-crosshair overflow-hidden border border-white/10 shadow-inner"
-                            style={{ backgroundColor: `hsl(${hsv[0]}, 100%, 50%)` }}
+                            className="w-full relative cursor-crosshair overflow-hidden"
+                            style={{ height: 128, borderRadius: 16, backgroundColor: `hsl(${hsv[0]}, 100%, 50%)` }}
                             onMouseDown={(e) => { setIsDraggingSat(true); handleSatMove(e); }}
                             onTouchStart={(e) => { setIsDraggingSat(true); handleSatMove(e); }}
                         >
@@ -635,7 +701,7 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
 
                         <div 
                             ref={hueRectRef}
-                            className="w-full h-3 mt-4 rounded-full relative cursor-pointer border border-white/10"
+                            className="w-full h-3 mt-4 rounded-full relative cursor-pointer"
                             style={{ 
                                 background: 'linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)' 
                             }}
@@ -643,42 +709,38 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
                             onTouchStart={(e) => { setIsDraggingHue(true); handleHueMove(e); }}
                         >
                             <div 
-                                className="absolute w-4 h-4 bg-white border border-slate-400 rounded-full shadow-md -top-0.5 -translate-x-1/2 pointer-events-none"
+                                className="absolute w-4 h-4 bg-white border-2 border-white rounded-full -top-0.5 -translate-x-1/2 pointer-events-none"
                                 style={{ left: `${(hsv[0] / 360) * 100}%` }}
                             ></div>
                         </div>
 
                         <div className="flex items-center gap-3 w-full mt-4">
-                            <div 
-                                className="w-10 h-10 rounded-full border-2 shadow-sm"
-                                style={{ backgroundColor: currentColor, borderColor: 'var(--theme-border)' }}
+                            <div
+                                className="shrink-0"
+                                style={{ width: 40, height: 40, borderRadius: 999, backgroundColor: currentColor, border: '2px solid var(--kb-stroke-control, rgba(255,255,255,0.3))' }}
                             ></div>
-                            <div className="flex-1 flex flex-col gap-1">
-                                <div className="flex bg-black/30 rounded-lg p-0.5">
-                                    <div className="flex-1 py-1 text-[10px] text-center font-bold text-primary bg-primary/10 rounded-md">HEX</div>
-                                    <div className="flex-1 py-1 text-[10px] text-center font-bold text-slate-500 rounded-md">RGB</div>
-                                </div>
-                                <input 
-                                    type="text" 
-                                    className="bg-black/20 text-center uppercase font-bold text-sm tracking-widest text-slate-200 border rounded-lg py-1 w-full outline-none"
-                                    style={{ borderColor: 'var(--theme-border)' }}
-                                    value={currentColor}
-                                    onChange={(e) => setCurrentColor(e.target.value.toUpperCase())}
-                                />
-                            </div>
+                            <input
+                                type="text"
+                                aria-label="HEX"
+                                className="flex-1 min-w-0 uppercase text-center outline-none no-drag-region"
+                                style={{ height: 40, borderRadius: 14, background: 'var(--kb-bg-inset, rgba(255,255,255,0.06))', color: 'var(--kb-fg-1, #f2f3f7)', border: 'none', fontFamily: MONO_FONT, fontSize: 15, fontWeight: 600, letterSpacing: '0.08em', fontVariantNumeric: 'tabular-nums' }}
+                                value={currentColor}
+                                onChange={(e) => setCurrentColor(e.target.value.toUpperCase())}
+                            />
                         </div>
                     </div>
-                    
-                    <div className="h-[1px] w-full bg-slate-700/50 my-1"></div>
+
+                    <div style={{ height: 1, width: "100%", background: "var(--kb-stroke-subtle, rgba(255,255,255,0.08))" }}></div>
 
                     <div className="h-64 overflow-y-auto pr-2 custom-scrollbar flex flex-col gap-4">
                         {harmonies.map((harmony, i) => (
                             <div key={i}>
-                                <div className="flex justify-between items-end mb-1">
-                                    <span className="text-xs text-slate-400">{harmony.name}</span>
+                                <div className="flex justify-between items-center mb-2">
+                                    <span style={{ fontSize: 12, color: "var(--kb-fg-2, #b4b8c6)" }}>{harmony.name}</span>
                                     <button 
                                         onClick={() => copyColors(harmony.colors)}
-                                        className="text-[10px] bg-white/5 hover:bg-white/10 px-2 py-0.5 rounded text-slate-300 transition-colors"
+                                        className="no-drag-region"
+                                        style={{ height: 28, padding: '0 12px', borderRadius: 999, fontSize: 12, fontWeight: 600, background: 'var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))', color: 'var(--kb-on-container, var(--kb-accent, #c7d0ff))' }}
                                     >
                                         {t('copyAll')}
                                     </button>
@@ -694,40 +756,41 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
                 <div className="flex flex-col gap-3 h-80 overflow-y-auto pr-2 custom-scrollbar">
                     <button 
                         onClick={() => addPalette({ id: Date.now().toString(), name: t('newPalette'), colors: ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF'] })}
-                        className="w-full py-2 bg-primary/10 text-primary border border-primary/20 rounded-lg text-sm hover:bg-primary/20 transition-colors flex items-center justify-center gap-2"
+                        className="w-full flex items-center justify-center gap-2 no-drag-region"
+                        style={{ height: 44, borderRadius: 999, fontSize: 14, fontWeight: 600, background: 'var(--kb-accent, var(--theme-primary, #8b9cff))', color: 'var(--kb-on-accent, #101218)' }}
                     >
-                        <span className="material-symbols-outlined text-sm">add</span>
+                        <span className="material-symbols-outlined" style={iconStyle(false, 20)}>add</span>
                         {t('createNewPalette')}
                     </button>
 
                     {colorPalettes.length === 0 ? (
-                        <div className="text-center text-slate-500 text-sm mt-8">{t('noPalettes')}</div>
+                        <div className="text-center text-sm mt-8" style={{ color: "var(--kb-fg-2, #b4b8c6)" }}>{t('noPalettes')}</div>
                     ) : (
                         colorPalettes.map(palette => (
-                            <div key={palette.id} className="bg-black/20 rounded-lg p-2 border" style={{ borderColor: 'var(--theme-border)' }}>
+                            <div key={palette.id} style={{ background: 'var(--kb-bg-tile, var(--theme-surface, #242833))', borderRadius: 24, padding: 12 }}>
                                 <div className="flex justify-between items-center mb-2">
                                     <input 
                                         type="text"
-                                        className="bg-transparent text-sm font-medium text-slate-200 outline-none w-full"
+                                        className="bg-transparent text-sm font-medium outline-none w-full"
+                                        style={{ color: "var(--kb-fg-1, #f2f3f7)" }}
                                         value={palette.name}
                                         onChange={(e) => updatePalette(palette.id, { name: e.target.value })}
                                     />
                                     <div className="flex gap-1">
-                                        <button onClick={() => duplicatePalette(palette.id)} className="w-5 h-5 flex items-center justify-center text-slate-400 hover:text-white bg-white/5 rounded">
-                                            <span className="material-symbols-outlined text-[13px]">content_copy</span>
+                                        <button onClick={() => duplicatePalette(palette.id)} className="flex items-center justify-center no-drag-region" style={{ width: 32, height: 32, borderRadius: 999, background: 'var(--kb-bg-inset, rgba(255,255,255,0.06))', color: 'var(--kb-fg-2, #b4b8c6)' }}>
+                                            <span className="material-symbols-outlined" style={iconStyle(false, 18)}>content_copy</span>
                                         </button>
-                                        <button onClick={() => deletePalette(palette.id)} className="w-5 h-5 flex items-center justify-center text-red-500 hover:text-red-400 bg-red-500/10 rounded">
-                                            <span className="material-symbols-outlined text-[13px]">delete</span>
+                                        <button onClick={() => deletePalette(palette.id)} className="flex items-center justify-center no-drag-region" style={{ width: 32, height: 32, borderRadius: 999, background: 'var(--kb-bg-inset, rgba(255,255,255,0.06))', color: 'var(--kb-danger, #ff8a80)' }}>
+                                            <span className="material-symbols-outlined" style={iconStyle(false, 18)}>delete</span>
                                         </button>
                                     </div>
                                 </div>
-                                <div className="flex gap-1">
+                                <div className="flex gap-2">
                                     {palette.colors.map((hex, index) => (
                                         <div key={index} className="flex flex-col gap-1 flex-1">
                                             <div 
-                                                className={`h-8 rounded-sm shadow-inner cursor-pointer relative group flex items-center justify-center overflow-hidden border-2 transition-all
-                                                    ${editingPalette?.id === palette.id && editingPalette?.index === index ? 'border-primary ring-2 ring-primary/20 scale-105' : 'border-black/20'}`}
-                                                style={{ backgroundColor: hex }}
+                                                className="cursor-pointer relative group flex items-center justify-center overflow-hidden mx-auto"
+                                                style={{ width: 40, height: 40, borderRadius: 999, backgroundColor: hex, border: editingPalette?.id === palette.id && editingPalette?.index === index ? '3px solid var(--kb-accent, var(--theme-primary, #8b9cff))' : '2px solid var(--kb-stroke-control, rgba(255,255,255,0.3))' }}
                                                 onClick={() => {
                                                     setCurrentColor(hex);
                                                     setEditingPalette({ id: palette.id, index });
@@ -748,7 +811,8 @@ const ColorPickerPanel = ({ onClose, anchorRect }) => {
                                                     updatePalette(palette.id, { colors: newColors });
                                                 }}
                                                 maxLength={7}
-                                                className="bg-transparent text-[10px] text-center text-slate-400 hover:text-slate-200 focus:text-white outline-none w-full uppercase"
+                                                className="text-center outline-none w-full uppercase"
+                                                style={{ background: "var(--kb-bg-inset, rgba(255,255,255,0.06))", borderRadius: 10, height: 24, fontFamily: MONO_FONT, fontSize: 10, color: "var(--kb-fg-2, #b4b8c6)" }}
                                             />
                                         </div>
                                     ))}
@@ -766,6 +830,20 @@ window.KoBarExtensions.registerSidebarButton({
     id: 'kobar-colorpicker-plugin-btn',
     icon: 'palette',
     label: window.useAppStore.getState().t?.('colorPicker') || 'Color Picker',
+    tile: {
+        template: 'custom',
+        sensitive: false,
+        // Presentational only: a 28px swatch of the last picked colour (no colour picked yet: palette icon).
+        render: () => lastPickedColor
+            ? React.createElement('div', {
+                style: { width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }
+            }, React.createElement('div', {
+                style: { width: 28, height: 28, borderRadius: 999, backgroundColor: lastPickedColor, border: '2px solid var(--kb-stroke-control, rgba(255,255,255,0.3))', boxSizing: 'border-box' }
+            }))
+            : React.createElement('div', {
+                style: { width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', color: 'var(--kb-fg-1, #f2f3f7)' }
+            }, React.createElement('span', { className: 'material-symbols-outlined', style: iconStyle(false, 24) }, 'palette'))
+    },
     onClick: (e, anchorRect) => {
         const store = window.useAppStore.getState();
         const isOpen = store.activeExtensionPanelId === 'kobar-colorpicker-plugin-panel';
@@ -793,3 +871,22 @@ window.KoBarExtensions.registerPanel('kobar-colorpicker-plugin-panel', {
         anchorRect: props.anchorRect
     })
 });
+
+// Bar tile (new KoBar only): label always; the swatch only appears once a colour was actually picked.
+(() => {
+    const ext = barExt();
+    if (!ext) { return; }
+    const saved = readSavedColor();
+    if (saved) { lastPickedColor = saved.toUpperCase(); }
+    publishColorTile(saved);
+    if (typeof ext.onBarItemChange === 'function') {
+        try {
+            ext.onBarItemChange(COLOR_BTN_ID, (c) => {
+                if (c && c.locale && c.locale !== barLocale) {
+                    barLocale = c.locale;
+                    publishColorTile(lastPickedColor);
+                }
+            });
+        } catch (e) { /* ignore */ }
+    }
+})();
