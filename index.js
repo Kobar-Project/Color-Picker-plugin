@@ -590,17 +590,20 @@
         { name: t("tetradic"), colors: [hex, hslToHex((h + 90) % 360, s, l), hslToHex((h + 180) % 360, s, l), hslToHex((h + 270) % 360, s, l)] }
       ];
     };
-    const renderColorBox = (hex, index) => /* @__PURE__ */ window.React.createElement(
-      "button",
-      {
-        key: `${hex}-${index}`,
-        onClick: () => copyColor(hex),
-        className: "flex-1 min-w-0 flex items-center justify-center font-semibold cursor-pointer",
-        style: { height: 40, borderRadius: 14, fontSize: 10, fontFamily: MONO_FONT, backgroundColor: hex, color: getContrastColor(hex), border: "1px solid var(--kb-stroke-subtle, rgba(255,255,255,0.1))" },
-        title: t("clickToCopy")
-      },
-      hex
-    );
+    const renderColorBox = (hex, index) => {
+      const fg = getContrastColor(hex);
+      return /* @__PURE__ */ window.React.createElement(
+        "button",
+        {
+          key: `${hex}-${index}`,
+          onClick: () => copyColor(hex),
+          className: "flex-1 min-w-0 flex items-end justify-center cursor-pointer",
+          style: { height: 56, borderRadius: 14, padding: 6, backgroundColor: hex, border: "1px solid var(--kb-stroke-subtle, rgba(255,255,255,0.1))" },
+          title: t("clickToCopy")
+        },
+        /* @__PURE__ */ window.React.createElement("span", { style: { maxWidth: "100%", padding: "2px 6px", borderRadius: 8, fontSize: 10, fontWeight: 600, fontFamily: MONO_FONT, lineHeight: "14px", backgroundColor: fg === "#000000" ? "rgba(255,255,255,0.78)" : "rgba(0,0,0,0.55)", color: fg === "#000000" ? "#000000" : "#FFFFFF", overflow: "hidden" } }, hex)
+      );
+    };
     const harmonies = generateHarmonies(currentColor);
     return /* @__PURE__ */ window.React.createElement(
       "div",
@@ -616,12 +619,12 @@
           style: { width: 44, height: 44, borderRadius: 15, background: "var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))", color: "var(--kb-accent, var(--theme-primary, #8b9cff))" }
         },
         /* @__PURE__ */ window.React.createElement("span", { className: "material-symbols-outlined", style: iconStyle(true, 24) }, "palette")
-      ), /* @__PURE__ */ window.React.createElement("div", { className: "flex-1 min-w-0 drag-region truncate", style: { fontFamily: "var(--kb-font-display, inherit)", fontSize: 19, fontWeight: 600, lineHeight: 1.2 } }, t("colorPicker")), /* @__PURE__ */ window.React.createElement(
+      ), /* @__PURE__ */ window.React.createElement("div", { className: "flex-1 min-w-0 drag-region", style: { fontFamily: "var(--kb-font-display, inherit)", fontSize: 19, fontWeight: 600, lineHeight: 1.2 } }, t("colorPicker")), /* @__PURE__ */ window.React.createElement(
         "button",
         {
           onClick: handleEyeDropper,
           className: "flex items-center justify-center shrink-0 no-drag-region",
-          style: { width: 36, height: 36, borderRadius: 999, background: "var(--kb-bg-inset, rgba(255,255,255,0.06))", color: "var(--kb-accent, var(--theme-primary, #8b9cff))" },
+          style: { width: 36, height: 36, borderRadius: 999, background: "var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))", color: "var(--kb-accent, var(--theme-primary, #8b9cff))" },
           title: t("pickColor"),
           "aria-label": t("pickColor")
         },
@@ -631,13 +634,13 @@
         {
           onClick: onClose,
           className: "flex items-center justify-center shrink-0 no-drag-region",
-          style: { width: 36, height: 36, borderRadius: 999, background: "var(--kb-bg-inset, rgba(255,255,255,0.06))", color: "var(--kb-fg-1, #f2f3f7)" },
+          style: { width: 36, height: 36, borderRadius: 999, background: "var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))", color: "var(--kb-on-container, var(--kb-fg-1, #f2f3f7))" },
           title: colorLabels().close,
           "aria-label": colorLabels().close
         },
         /* @__PURE__ */ window.React.createElement("span", { className: "material-symbols-outlined", style: iconStyle(false, 20) }, "close")
       )),
-      /* @__PURE__ */ window.React.createElement("div", { className: "flex", style: { gap: 8, marginBottom: 16 } }, [["wheel", "Wheel & Harmonies"], ["palettes", "Palettes"]].map(([id, text]) => /* @__PURE__ */ window.React.createElement(
+      /* @__PURE__ */ window.React.createElement("div", { className: "flex", role: "tablist", style: { gap: 4, marginBottom: 16, padding: 4, borderRadius: 999, background: "var(--kb-bg-inset, rgba(255,255,255,0.06))" } }, [["wheel", "Wheel & Harmonies"], ["palettes", "Palettes"]].map(([id, text]) => /* @__PURE__ */ window.React.createElement(
         "button",
         {
           key: id,
@@ -652,7 +655,7 @@
             borderRadius: 999,
             fontSize: 13,
             fontWeight: 600,
-            background: activeTab === id ? "var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))" : "var(--kb-bg-inset, rgba(255,255,255,0.06))",
+            background: activeTab === id ? "var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))" : "transparent",
             color: activeTab === id ? "var(--kb-on-container, var(--kb-accent, #c7d0ff))" : "var(--kb-fg-2, #b4b8c6)"
           }
         },
@@ -731,7 +734,7 @@
         {
           onClick: () => copyColors(harmony.colors),
           className: "no-drag-region",
-          style: { height: 28, padding: "0 12px", borderRadius: 999, fontSize: 12, fontWeight: 600, background: "var(--kb-bg-container, var(--theme-accent-glow, rgba(99,102,241,0.18)))", color: "var(--kb-on-container, var(--kb-accent, #c7d0ff))" }
+          style: { height: 28, padding: "0 10px", borderRadius: 999, fontSize: 12, fontWeight: 600, background: "transparent", color: "var(--kb-accent, var(--theme-primary, #8b9cff))" }
         },
         t("copyAll")
       )), /* @__PURE__ */ window.React.createElement("div", { className: "flex gap-1" }, harmony.colors.map((hex, idx) => renderColorBox(hex, idx))))))) : /* @__PURE__ */ window.React.createElement("div", { className: "flex flex-col gap-3 h-80 overflow-y-auto pr-2 custom-scrollbar" }, /* @__PURE__ */ window.React.createElement(
