@@ -1,7 +1,7 @@
 {
   "id": "kobar-colorpicker-plugin",
   "name": "Color Picker",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Pick colors with HEX/RGB/HSV/HSL values, and generate harmonies.",
   "author": "KoBar",
   "entry": "index.js",
@@ -24,7 +24,7 @@
     "ja",
     "hi"
   ],
-  "versionNote": "Updated plugin images.",
+  "versionNote": "New design for KoBar 1.5: pick, copy and edit palette colours; the bar tile shows the last picked colour.",
   "image": "https://raw.githubusercontent.com/Kobar-Project/KoBar-Assets/main/Plugins%20images/Color%20picker/colorpicker.png",
   "storeImage": [
     "https://raw.githubusercontent.com/Kobar-Project/KoBar-Assets/main/Plugins%20images/Color%20picker/Color-Picker1.png",
